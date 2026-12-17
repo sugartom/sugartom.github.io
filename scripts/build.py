@@ -6,6 +6,10 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
+PINNED_VENUES = {
+    2025: ('Nature',),
+    2027: ('ICLR', 'EuroSys', 'NSDI', 'INFOCOM', 'AAAI'),
+}
 
 def e(value):
     return escape(str(value), quote=True)
@@ -72,9 +76,10 @@ def paper_html(paper):
     for key, label in [('paper','Paper'),('code','Code'),('slides','Slides'),('huggingface','Dataset')]:
         if paper['links'].get(key):
             tools.append(f'<a class="resource-link" href="{e(paper["links"][key])}" target="_blank" rel="noopener noreferrer" aria-label="{label} for {e(paper["title"])}">{label}</a>')
-    if not tools:
-        tools.append('<span class="status">Manuscript · resources forthcoming</span>')
-    return f'<li class="paper" id="paper-{pid}"><span class="venue">{e(paper["venue"])}</span><div class="paper-body"><h4 class="paper-title">{title} {badges}</h4><p class="authors">{authors}</p><div class="paper-resources"><div class="paper-tools">{"".join(tools)}</div><div class="paper-panels">{"".join(panels)}</div></div></div></li>'
+    resources = ''
+    if tools:
+        resources = f'<div class="paper-resources"><div class="paper-tools">{"".join(tools)}</div><div class="paper-panels">{"".join(panels)}</div></div>'
+    return f'<li class="paper" id="paper-{pid}"><span class="venue">{e(paper["venue"])}</span><div class="paper-body"><h4 class="paper-title">{title} {badges}</h4><p class="authors">{authors}</p>{resources}</div></li>'
 
 def publications_html(papers):
     output = []
@@ -89,10 +94,12 @@ def publications_html(papers):
         venue_groups.sort(key=lambda items: min(p['order'] for p in items))
         venue_groups.sort(key=lambda items: max(p.get('sort_date', p.get('date', '')) for p in items), reverse=True)
 
+        pinned = PINNED_VENUES.get(year, ())
+
         def priority(items):
             paper = items[0]
-            if year == 2025 and paper['venue'] == 'Nature':
-                return (-1, 0)
+            if paper['venue'] in pinned:
+                return (-1, pinned.index(paper['venue']))
             category = {'conference': 0, 'journal': 1, 'preprint': 2}[paper['publication_type']]
             grade = min({'A': 0, 'B': 1, 'C': 2}.get(p.get('ccf'), 3) for p in items) if category == 0 else 0
             return (category, grade)
@@ -109,9 +116,11 @@ def publications_html(papers):
 def news_html(news):
     def rows(items):
         return '<ul class="news-list">' + ''.join(f'<li><span class="news-date">{e(item["label"])}</span><div>{item["html"]}</div></li>' for item in items) + '</ul>'
-    output = rows(news[:6])
-    if len(news)>6:
-        output += '<details class="older-news"><summary>Earlier news</summary>' + rows(news[6:]) + '</details>'
+    # Keep the fund announcement visible as newer items are added.
+    cutoff = next((i for i, item in enumerate(news, 1) if item['id'] == 'nsfc-category-b'), 11)
+    output = rows(news[:cutoff])
+    if len(news) > cutoff:
+        output += '<details class="older-news"><summary>Earlier news</summary>' + rows(news[cutoff:]) + '</details>'
     return output
 
 def main():

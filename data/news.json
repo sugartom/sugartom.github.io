@@ -1,5 +1,35 @@
 [
   {
+    "id": "iclr-2027-acceptances",
+    "date": "2026-12",
+    "label": "Dec 2026",
+    "html": "<a href=\"#paper-dynamickv\"><strong>DynamicKV</strong></a> and <a href=\"#paper-umao\"><strong>UMAO</strong></a> have been accepted to <strong>ICLR 2027</strong>! DynamicKV predicts the precision needed for the KV cache and can reverse earlier adjustments. UMAO coordinates caching and admission decisions for agents that use unified memory."
+  },
+  {
+    "id": "nsdi-2027-acceptance",
+    "date": "2026-12",
+    "label": "Dec 2026",
+    "html": "<a href=\"#paper-serverlesslora\"><strong>xLoRA</strong></a> has been accepted to <strong>USENIX NSDI 2027</strong>! It enables low-latency inference with multiple LoRA adapters in serverless environments."
+  },
+  {
+    "id": "infocom-2027-acceptances",
+    "date": "2026-12",
+    "label": "Dec 2026",
+    "html": "Two of our papers have been accepted to <strong>IEEE INFOCOM 2027</strong>! <a href=\"#paper-asymspec\"><strong>AsymSpec</strong></a> tackles cloud–edge speculative decoding over asymmetric networks. Our second paper explores <a href=\"#paper-bluetooth-multipath-ranging\"><strong>quality-aware multipath ranging for Bluetooth Channel Sounding</strong></a>."
+  },
+  {
+    "id": "aaai-2027-acceptance",
+    "date": "2026-12",
+    "label": "Dec 2026",
+    "html": "<a href=\"#paper-aims\"><strong>AIMS</strong></a> has been accepted to <strong>AAAI 2027</strong>! AIMS goes beyond redacting personal information with auditable prompt edits that respect task constraints."
+  },
+  {
+    "id": "iwqos-icdcs-2027-pc",
+    "date": "2026-12",
+    "label": "Dec 2026",
+    "html": "Invited to serve on the Program Committees of <strong>IWQoS 2027 (CCF-B)</strong> and <strong>ICDCS 2027 (CCF-B)</strong>."
+  },
+  {
     "id": "rewy-release",
     "date": "2026-11",
     "label": "Nov 2026",

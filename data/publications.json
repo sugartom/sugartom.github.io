@@ -1093,13 +1093,11 @@
   },
   {
     "id": "asymspec",
-    "venue": "Preprint",
-    "year": 2026,
+    "venue": "INFOCOM",
+    "year": 2027,
     "title": "AsymSpec: Efficient Cloud-Edge Speculative Decoding over Asymmetric Networks",
-    "ccf": null,
-    "links": {
-      "paper": "https://arxiv.org/abs/2608.04974"
-    },
+    "ccf": "A",
+    "links": {},
     "authors": [
       "Yang, Guotao",
       "Chen, Hao",
@@ -1110,31 +1108,23 @@
       "Hu, Yitao",
       "Li, Keqiu"
     ],
-    "abstract": "Cloud-edge speculative decoding places a lightweight draft model at an edge gateway and a higher-quality target model in the cloud, but inserts communication into every speculative block. Under a constrained uplink, candidate messages may queue while the verifier is idle. Stop-and-wait scheduling leaves edge compute underutilized; optimistic same-request runahead can waste work when a rejection or an unexpected bonus token invalidates dependent drafts. We present AsymSpec, which addresses uplink-gated verification and invalid dependent work with two corresponding mechanisms. Its asymmetric verification protocol keeps the common-path acceptance upload compact and moves richer, rejection-only correction information to the downlink. A total-variation (TV) certificate for the residual distribution determines whether a small target top-K response suffices; if not, the protocol progressively escalates through proposal-based exact recovery before falling back to the full distribution. Its confirmed-prefix pipeline exposes only independent, valid requests to the edge scheduler and lets the cloud re-batch arrived blocks, hiding verification waits when another confirmed-prefix request is ready without using same-request runahead. Across three draft-target pairs, two workloads, and three asymmetric network profiles, our end-to-end evaluation shows that AsymSpec delivers 2.82-28.03× the output-token throughput of the strongest baseline.",
+    "abstract": "",
     "bibtex": "",
     "award": null,
     "order": 22,
     "sources": [
       "https://arxiv.org/abs/2608.04974"
     ],
-    "date": "2026-08-05",
-    "citation": {
-      "type": "misc",
-      "year": 2026,
-      "eprint": "2608.04974",
-      "archivePrefix": "arXiv",
-      "url": "https://arxiv.org/abs/2608.04974"
-    },
     "corresponding_authors": [
       "Yitao Hu"
     ],
+    "publication_type": "conference",
     "corresponding_author_evidence": {
       "status": "verified",
       "source_url": "https://arxiv.org/pdf/2608.04974",
       "page": 1,
       "quote": "*Corresponding author: Yitao Hu (e-mail: yitao@tju.edu.cn)."
-    },
-    "publication_type": "preprint"
+    }
   },
   {
     "id": "patchkv",
@@ -1181,46 +1171,29 @@
   },
   {
     "id": "serverlesslora",
-    "venue": "Preprint",
-    "year": 2026,
-    "title": "ServerlessLoRA: Minimizing Latency and Cost in Serverless Inference for LoRA-Based LLMs",
-    "ccf": null,
-    "links": {
-      "paper": "https://arxiv.org/abs/2505.14468"
-    },
+    "venue": "NSDI",
+    "year": 2027,
+    "title": "xLoRA: Enabling Low-Latency Serverless Multi-LoRA Serving",
+    "ccf": "A",
+    "links": {},
     "authors": [
       "Sui, Yifan",
-      "Wang, Hao",
       "Yu, Hanfei",
       "Xu, Kaiqiang",
       "Hu, Yitao",
       "Chen, Chen",
       "Li, Jianxun",
-      "Chen, Kai"
+      "Wang, Hao"
     ],
-    "abstract": "Multi-LoRA (Low-Rank Adaptation) serving allows many specialized LLM variants to share the same base model by attaching lightweight adapters. This makes it attractive for serving large catalogs of domain-, tenant-, and task-specific models. However, existing deployments waste resources on rarely used adapters, while directly running LoRA inference on serverless platforms introduces high memory overhead, repeated cold starts, and poor scheduling decisions. This paper presents ServerlessLoRA, a serverless multi-LoRA serving system that separates serving state into shared backbone state, reusable variant warm state, and request-private state. ServerlessLoRA loads each backbone once, shares it read-only across isolated LoRA functions, batches selected backbone operations, selectively warms variant state, and routes requests based on state locality and GPU contention. Evaluated on industrial traces, ServerlessLoRA reduces time-to-first-token by up to 92.3% against serverless baselines and achieves 1.66-3.01 times and 2.20-3.26 times higher latency-cost efficiency than vLLM-LoRA and dLoRA, respectively.",
+    "abstract": "",
     "bibtex": "",
     "award": null,
     "order": 25,
     "sources": [
       "https://arxiv.org/abs/2505.14468"
     ],
-    "date": "2025-05-20",
-    "citation": {
-      "type": "misc",
-      "year": 2025,
-      "eprint": "2505.14468",
-      "archivePrefix": "arXiv",
-      "url": "https://arxiv.org/abs/2505.14468"
-    },
     "corresponding_authors": [],
-    "corresponding_author_evidence": {
-      "status": "not_explicit_in_full_pdf",
-      "source_url": "https://arxiv.org/pdf/2505.14468",
-      "page": null,
-      "quote": "Full arXiv PDF checked; no explicit corresponding-author or correspondence designation found. Author affiliation superscripts are numeric."
-    },
-    "publication_type": "preprint"
+    "publication_type": "conference"
   },
   {
     "id": "rewy",
@@ -1266,5 +1239,122 @@
       "quote": "Author block: Yitao Hu∗; footnote: ∗Corresponding author."
     },
     "publication_type": "preprint"
+  },
+  {
+    "id": "umao",
+    "venue": "ICLR",
+    "year": 2027,
+    "title": "UMAO: Coupling Cache Lifecycle and Admission for Agents on Unified Memory",
+    "ccf": "A",
+    "links": {},
+    "authors": [
+      "Ye, Jianing",
+      "Wang, Zhengchao",
+      "Yang, Lei",
+      "Chang, Zhuxuan",
+      "Yang, Guotao",
+      "Chen, Shi",
+      "Sun, Weiwei",
+      "Ma, Huan",
+      "Gao, Minglei",
+      "Chen, Feng",
+      "Chen, Sheng",
+      "Hu, Yitao",
+      "Li, Keqiu"
+    ],
+    "abstract": "",
+    "bibtex": "",
+    "award": null,
+    "order": 28,
+    "sources": [],
+    "corresponding_authors": [
+      "Yitao Hu"
+    ],
+    "publication_type": "conference",
+    "corresponding_author_evidence": {
+      "status": "owner_confirmed"
+    }
+  },
+  {
+    "id": "dynamickv",
+    "venue": "ICLR",
+    "year": 2027,
+    "title": "DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference",
+    "ccf": "A",
+    "links": {},
+    "authors": [
+      "He, Siwei",
+      "Li, Haopeng",
+      "Yang, Guotao",
+      "Tang, Xuan",
+      "Chen, Sheng",
+      "Hu, Yitao",
+      "Li, Keqiu"
+    ],
+    "abstract": "",
+    "bibtex": "",
+    "award": null,
+    "order": 27,
+    "sources": [],
+    "corresponding_authors": [
+      "Yitao Hu"
+    ],
+    "publication_type": "conference",
+    "corresponding_author_evidence": {
+      "status": "owner_confirmed"
+    }
+  },
+  {
+    "id": "bluetooth-multipath-ranging",
+    "venue": "INFOCOM",
+    "year": 2027,
+    "title": "Quality-Aware Continuous-Domain Multipath Ranging for Bluetooth Channel Sounding",
+    "ccf": "A",
+    "links": {},
+    "authors": [
+      "Zhang, Tao",
+      "Xie, Xin",
+      "Chen, Sheng",
+      "Li, Dongxu",
+      "Li, Wenxin",
+      "Hu, Yitao",
+      "Liu, Xiulong",
+      "Tao, Xiaoyi",
+      "Gong, Zheng",
+      "Tong, Xinyu",
+      "Qu, Wenyu"
+    ],
+    "abstract": "",
+    "bibtex": "",
+    "award": null,
+    "order": 30,
+    "sources": [],
+    "corresponding_authors": [],
+    "publication_type": "conference"
+  },
+  {
+    "id": "aims",
+    "venue": "AAAI",
+    "year": 2027,
+    "title": "AIMS: Auditable, Task-Constrained Prompt Editing Beyond PII Redaction",
+    "ccf": "A",
+    "links": {},
+    "authors": [
+      "Yang, Guotao",
+      "Chen, Shi",
+      "Hui, Kaining",
+      "Sun, Weiwei",
+      "Wang, Zhengchao",
+      "Chen, Sheng",
+      "Hu, Yitao",
+      "Qu, Wenyu"
+    ],
+    "abstract": "",
+    "bibtex": "",
+    "award": null,
+    "order": 31,
+    "sources": [],
+    "corresponding_authors": [],
+    "publication_type": "conference"
   }
 ]
